@@ -9,19 +9,19 @@ def solution(answers):
     p2 = patterns[1]
     p3 = patterns[2]
 
-    for i in range(len(answers)):
-        if p1[i % len(p1)] == answers[i]:
+    for i,a in enumerate(answers):
+        if p1[i % len(p1)] == a:
             answer[0] += 1
-        if p2[i % len(p2)] == answers[i]:
+        if p2[i % len(p2)] == a:
             answer[1] += 1
-        if p3[i % len(p3)] == answers[i]:
+        if p3[i % len(p3)] == a:
             answer[2] += 1
 
     max_val = max(answer)
     result = []
 
-    for i in range(len(answer)):
-        if answer[i] == max_val:
+    for i,a in enumerate(answer):
+        if a == max_val:
             result.append(i + 1)
 
     return result
