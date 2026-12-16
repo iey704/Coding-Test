@@ -1,11 +1,8 @@
 def solution(numbers):
-    stack = []
-    
+    answer = []
     for i in range(len(numbers)):
         for j in range(i+1, len(numbers)):
-            x = numbers[i]
-            y = numbers[j]
-            stack.append(x+y)
-                        
-    answer = list(sorted(set(stack)))     
-    return answer
+            sum = numbers[i] + numbers[j]
+            answer.append(sum)
+            
+    return sorted(set(answer))
