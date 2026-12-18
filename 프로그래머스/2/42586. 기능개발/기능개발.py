@@ -1,28 +1,22 @@
 def solution(progresses, speeds):
-    answer = []
-    time = []
-    p = 0
-    s = 0
+    work = []
+    # 남은 작업 일수 계산
+    for p,s in zip(progresses, speeds):
+        remain = 100-p
+        if remain % s == 0: work.append(remain // s)
+        else: work.append(remain // s + 1)
     
-    for i in range(len(progresses)):
-        p = 100-progresses[i]
-        s = p / speeds[i]
-        if s != int(s):
-            s = int(s)+1
-        time.append(s)
-        
-    count = 1   
-    max = time[0]
-    # [7,3,9]
-    # [5,10,1,1,20,1]
-    for j in range(1, len(time)):
-        if time[j] <= max:
-            count = count + 1
+    answer = []
+    standard = work[0]
+    count = 1
+    
+    for w in work[1:]:
+        if w <= standard: 
+            count += 1
         else:
             answer.append(count)
-            max = time[j]
-            count = 1    
-            
+            standard = w
+            count = 1
     answer.append(count)
-            
+    
     return answer
