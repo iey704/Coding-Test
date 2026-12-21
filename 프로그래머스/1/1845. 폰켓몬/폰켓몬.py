@@ -1,9 +1,11 @@
+from collections import Counter
+
 def solution(nums):
-    answer = 0
+    poketmon = set(nums)
+    cnt = Counter(poketmon)
+    target = len(nums) // 2
     
-    typeCount = len(set(nums))
-    selectCount = len(nums) // 2
-    
-    answer = min(typeCount, selectCount)
-    
-    return answer
+    if len(cnt) > target:
+        return target
+    else: 
+        return len(cnt)
