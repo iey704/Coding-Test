@@ -2,10 +2,9 @@ from collections import Counter
 
 def solution(nums):
     poketmon = set(nums)
-    cnt = Counter(poketmon)
     target = len(nums) // 2
     
-    if len(cnt) > target:
+    if len(poketmon) > target:
         return target
     else: 
-        return len(cnt)
+        return len(poketmon)
